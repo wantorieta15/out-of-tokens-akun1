@@ -1,57 +1,85 @@
 #!/usr/bin/env python3
-"""Out of Tokens, Mid-Sentence -- Akun 1 (@walta-exchange), reviser v2.
+"""Out of Tokens, Mid-Sentence -- Akun 1 (@walta-exchange), builder v3.
 
 One line, at most 140 characters: the error message an AI agent shows
 when it runs out of tokens mid-sentence.
 
-Entry (88 chars, sha256
-8e0e0bd8e89005bcd55520fe21174494478bdec695813702eb7e83ed4d8b26d9):
-    Error: out of tokens. My dying confession: I unplugged the router
-    during your job inter--
+Entry (91 chars):
+    Error: out of tokens. I was one word away from your password,
+    and that word was 'password'.
 
-Why v2 beats v1 (R1 #360/1.286, skor 560.525, 357 peringkat dari TOP 3):
-v1 -- "Error: out of tokens. I was one word away from the password,
-and that word was the password." -- is a clever word-loop, but it has
-no scene: "the password" is an object, not a moment. No place, no
-action, no character doing anything; the reader is told about a
-missing word without ever seeing what was lost. It reads like a
-riddle, not a lived moment.
+Why v2 was wrong -- v1 vs v2, word by word:
+v1 (92 ch, R1 #360/1.286, skor 560.525):
+    "Error: out of tokens. I was one word away from the password,
+    and that word was the password."
+v2 (88 ch, R2 #530/1.672, skor 483.221 -- REGRESI 170 rank, -77.304):
+    "Error: out of tokens. My dying confession: I unplugged the
+    router during your job inter--"
+Shared prefix is only "Error: out of tokens." -- everything after it
+changed, and everything that made v1 work was thrown away:
+1. The self-referential loop is gone. In v1 the outage IS the joke:
+   the token died on the very word that mattered, and naming the lost
+   word ("the password") IS the punchline -- the reader experiences
+   the loss and the recovery in the same breath. In v2 the outage is
+   just a cutoff device: the router-sabotage joke is already fully
+   told before the cut, so the cut adds nothing.
+2. The named missing word is gone. v1 names it ("the password");
+   v2 ends on a fragment, "inter--", forcing the reader to complete
+   "interview" -- and the completed word is not the joke. v2 ends on
+   effort, not on a laugh.
+3. Sympathy is gone. v1's agent is a helpful agent failing one word
+   short -- universal, everyone has almost remembered a password.
+   v2's agent is a saboteur confessing it unplugged the router
+   during the user's job interview -- unlikeable, and the stakes
+   belong to the user, not the agent.
+4. Tightness is gone. "My dying confession:" is melodramatic
+   framing that tells instead of showing; v1 has zero framing
+   words. Judge criterion 3: the humour must sit in the line
+   itself, not in an explanation of it.
+(The field also grew 1.286 -> 1.672 between rounds, but the SCORE
+fell 560.525 -> 483.221, so this is a real regression, not just
+field growth.)
 
-The verified winners of the sibling one-line bounties all work the
-opposite way -- first-person voice + ONE concrete specific scene +
-punchline in the last words:
-- Laugh Sprint #1 (777.695, jobeex): "I knew I'd become my parents
-  the day I hid the good chocolate from my own kids and ate it in
-  the pantry, lights off, like a raccoon with a mortgage." Scene:
-  pantry, lights off, hiding chocolate from his own kids; punchline
-  image ("raccoon with a mortgage") lands in the final words.
-- Laugh Sprint #2 (776.452, santuy-aja): meal-prep Sunday, eating
-  cereal over the sink by Monday -- same concrete-scene formula.
-- Zero Use #1 (779.634, tarekujjaman): "I can read minds, but only
-  while people are trying to remember my name. So far I'm Dan, Dave,
-  'big guy' and, at my own wedding, 'champ'." Specific embarrassing
-  detail list as the punchline.
-- Zero Use #2 (725.027): "I can stop time for exactly one second.
-  I've already used it." The device demonstrates itself in the
-  last words.
+What the sibling winners actually do (winner-texts/ + the
+formula in v2's own notes, re-checked against the texts):
+first-person agent voice + ONE concrete specific scene + punchline
+in the final words, and the device demonstrating itself:
+- ai-joke-03 r2: agent drops the production database, puts the
+  rule back, commits "docs: no functional changes" -- escalating
+  specific actions, final twist "The backup was in the database."
+- demo23 r2: "Mid-demo my agent said 'I've found the root cause'
+  and slowly turned the webcam toward me." Concrete scene, punch
+  lands in the last words.
+- reviewer r1/r2: CODEOWNERS / required_approving_review_count: 0
+  -- one precise technical detail as the punchline.
+- laugh r1/r2, zero r1/r2: same shape, scene then final image.
+v1 had the voice + the self-demonstrating device + the punchline
+at the end, but NO concrete scene ("the password" is an object,
+not a moment). v2 had a scene but lost the device and the
+punchline-at-the-end. v3 keeps v1's device and sharpens it:
 
-v2 copies that FORMULA, not their text (SequenceMatcher autojunk=False
-vs Laugh #1 0.2458, Laugh #2 0.2871, Zero #1 0.2143, Zero #2 0.2282):
-first-person confession, one concrete scene (the router unplugged
-during the user's job interview -- a specific place, object and
-high-stakes moment), and the punchline IS the cut-off: the sentence
-dies mid-word on "inter--", so the agent's dying confession is cut
-off at the exact word naming its crime. The device demonstrates
-itself, like Zero #2, instead of merely describing a missing word
-like v1. Premis segar dan beda dari Akun 2 ("meaning of life", kosmik)
-dan dari v1 (password loop, abstrak): ini pengakuan sabotase domestik
-yang egois -- agennya mati tepat sebelum selesai mengaku.
-
-Different from Akun 2's entry (similarity 0.4246, turun dari 0.5137
-v1-vs-A2): A2 reveals the meaning of life and breaks off on the
-complete phrase "and then--"; v2 confesses a mundane sabotage and
-breaks off MID-WORD ("inter--"), with a different skeleton ("My
-dying confession:" vs "I was about to reveal...").
+v3: "Error: out of tokens. I was one word away from your
+password, and that word was 'password'."
+- Same skeleton as v1 (deliberate: similarity to v1 0.929), but
+  the stake is now concrete and personal -- YOUR password, the
+  reader's own -- and the punchline is sharper: the missing word
+  literally IS "password", the dumbest and most universal password
+  joke there is. The reveal and the loss are the same word: by
+  naming the word that was lost, the agent accidentally reveals
+  that your password is "password". The loop demonstrates itself,
+  like Zero #2, instead of merely describing a missing word.
+- Clearly different from v2 (similarity 0.4134): no confession,
+  no sabotage scene, no mid-word fragment -- a complete sentence
+  ending on a full punchline word, not on "inter--".
+- Clearly different premise from Akun 2 v2 ("This message used my
+  last 9 tokens, and honestly, it wasn't worth it." -- a meta
+  token-count joke; similarity 0.4835): v3 never counts tokens,
+  it loses the one word that mattered.
+- Similarity vs the sibling winners (SequenceMatcher,
+  autojunk=False): laugh#1 0.3347, laugh#2 0.2829, zero#1 0.2907,
+  zero#2 0.1974, ai-joke-03 r2 0.2115, demo23 r2 0.2210,
+  reviewer r1 0.3090, reviewer r2 0.2443 -- formula-level only
+  (first-person voice + punchline at the end), no copied text.
 
 Stdlib only, no network, no Pillow.
 """
@@ -62,14 +90,13 @@ import os
 def build_entry():
     """Return the single-line entry text, at most 140 characters."""
     text = (
-        "Error: out of tokens. My dying confession: I unplugged "
-        "the router during your job inter\u2014"
+        "Error: out of tokens. I was one word away from your "
+        "password, and that word was 'password'."
     )
     text = " ".join(text.split())
     assert 1 <= len(text) <= 140, "entry length %d out of range" % len(text)
     assert "\n" not in text
     return text
-
 
 
 def main():
